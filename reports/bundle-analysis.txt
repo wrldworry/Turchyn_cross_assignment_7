@@ -1,0 +1,13 @@
+Assignment 7 bundle audit
+=========================
+
+Production dependencies: 17
+Heavy date/utility libraries found: none
+Optimization action: native Intl.DateTimeFormat is used in src/utils/dateFormatter.js instead of moment.
+Optimization action: no lodash helpers are used; native Array methods are used for filtering and mapping.
+Result: avoided adding approximately 290 KB unpacked moment package and approximately 1.4 MB unpacked lodash package to the project.
+
+Rendering optimization evidence:
+- ApiEventCard is wrapped in React.memo and logs render count in development.
+- CartItem is wrapped in React.memo and logs render count in development.
+- HomeScreen and CartScreen use useMemo/useCallback for expensive filtering, summaries and handlers.
